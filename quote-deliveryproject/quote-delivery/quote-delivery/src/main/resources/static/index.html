@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InspiraLogix - Daily Quote Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container">
+        <h1>✨ InspiraLogix</h1>
+        <p class="tagline">Your Daily Dose of Inspiration</p>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+
+    <!-- Quote Display Section -->
+    <section class="quote-display">
+        <div class="quote-card">
+            <div class="quote-icon">💡</div>
+            <p class="quote-text" id="quoteText">Click "Get Random Quote" to start your inspiration journey!</p>
+            <p class="quote-author" id="quoteAuthor">- InspiraLogix</p>
+            <div class="quote-actions">
+                <button class="btn btn-primary" onclick="getRandomQuote()">🎲 Random Quote</button>
+                <button class="btn btn-like" id="likeBtn" onclick="likeCurrentQuote()" disabled>❤️ Like (<span id="likesCount">0</span>)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="category-section">
+        <h2>📂 Browse by Category</h2>
+        <div class="category-buttons">
+            <button class="btn-category" onclick="getQuotesByCategory('Motivational')">🔥 Motivational</button>
+            <button class="btn-category" onclick="getQuotesByCategory('Success')">🏆 Success</button>
+            <button class="btn-category" onclick="getQuotesByCategory('Life')">🌟 Life</button>
+            <button class="btn-category" onclick="getAllQuotes()">📚 All Quotes</button>
+        </div>
+    </section>
+
+    <!-- Top Liked Quotes -->
+    <section class="top-quotes-section">
+        <h2>🔥 Trending Quotes</h2>
+        <button class="btn btn-secondary" onclick="getTopQuotes()">Show Top Liked</button>
+        <div id="topQuotesList" class="quotes-grid"></div>
+    </section>
+
+    <!-- Add New Quote Section -->
+    <section class="add-quote-section">
+        <h2>➕ Share Your Inspiration</h2>
+        <div class="form-card">
+            <textarea id="newQuoteText" placeholder="Enter your inspiring quote..." rows="3"></textarea>
+            <input type="text" id="newAuthor" placeholder="Author name">
+            <select id="newCategory">
+                <option value="">Select Category</option>
+                <option value="Motivational">Motivational</option>
+                <option value="Success">Success</option>
+                <option value="Life">Life</option>
+            </select>
+            <button class="btn btn-success" onclick="addNewQuote()">✨ Add Quote</button>
+        </div>
+    </section>
+
+    <!-- All Quotes List -->
+    <section class="all-quotes-section">
+        <h2>📖 All Quotes</h2>
+        <div id="allQuotesList" class="quotes-grid"></div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; 2025 InspiraLogix. Spreading positivity, one quote at a time.</p>
+    </div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
